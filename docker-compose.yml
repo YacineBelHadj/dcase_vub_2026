@@ -1,0 +1,44 @@
+services:
+  train:
+    build: .
+    image: dcase-vub-2026
+    container_name: dcase_train
+    volumes:
+      - .:/app
+      - ./data:/app/data
+      - ./outputs:/app/outputs
+    environment:
+      - ENV_FOR_DYNACONF=${ENV_FOR_DYNACONF:-development}
+    env_file:
+      - .env
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    ipc: host
+    command: python -m src.train
+
+  eval:
+    build: .
+    image: dcase-vub-2026
+    container_name: dcase_eval
+    volumes:
+      - .:/app
+      - ./data:/app/data
+      - ./outputs:/app/outputs
+    environment:
+      - ENV_FOR_DYNACONF=${ENV_FOR_DYNACONF:-development}
+    env_file:
+      - .env
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    ipc: host
+    command: python -m src.eval

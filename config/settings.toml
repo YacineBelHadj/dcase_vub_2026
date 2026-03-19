@@ -1,0 +1,54 @@
+[default]
+
+[default.training]
+epochs = 100
+batch_size = 32
+learning_rate = 1e-3
+weight_decay = 1e-4
+num_workers = 4
+seed = 42
+mixed_precision = true       # torch.amp automatic mixed precision
+
+[default.model]
+name = "baseline"
+input_channels = 1
+num_classes = 10
+
+[default.data]
+data_dir = "data/"
+sample_rate = 22050
+duration = 10.0              # seconds
+n_mels = 128
+n_fft = 1024
+hop_length = 512
+
+[default.paths]
+output_dir = "outputs/"
+checkpoint_dir = "outputs/checkpoints/"
+log_dir = "outputs/logs/"
+
+[default.device]
+accelerator = "auto"         # "auto" | "cpu" | "cuda" | "mps"
+devices = 1
+
+
+[development]
+# Overrides for fast iteration locally
+[development.training]
+epochs = 5
+batch_size = 8
+num_workers = 2
+
+[development.data]
+data_dir = "data/dev/"
+
+
+[production]
+# Full training run
+[production.training]
+epochs = 100
+batch_size = 64
+num_workers = 8
+
+[production.data]
+data_dir = "data/"
